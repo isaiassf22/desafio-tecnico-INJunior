@@ -1,18 +1,21 @@
 
 function compactarTexto(str){
 
-    const arr = str.split("")
-    console.log(arr)
-    const frequenciaDeLetras = {}
-    arr.forEach(e => {
-        if(frequenciaDeLetras[e]){
-            frequenciaDeLetras[e]++
+    if(!str){
+        return -1
+    }
+    let resultado = ""
+    let contadorEmSequencia = 1
+    for (let i=0; i<str.length; i++){
+        if(str[i]===str[i+1]){
+            contadorEmSequencia++
         }else{
-            frequenciaDeLetras[e] = 1
+            resultado+= str[i] + contadorEmSequencia;
+            contadorEmSequencia = 1
         }
-    });
-    console.log(frequenciaDeLetras)
+    }
+    return resultado
 }
 
 
-compactarTexto("mmmwerrfaaz")
+console.log(compactarTexto("mmmwerrfaazzz"))
